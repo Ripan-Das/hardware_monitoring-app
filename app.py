@@ -9,7 +9,7 @@ from time import monotonic
 
 try:
     import psutil
-except ImportError as exc:  # pragma: no cover - startup guidance
+except ImportError as exc: 
     raise SystemExit("Missing dependency. Run: py -m pip install -r requirements.txt") from exc
 
 
@@ -36,9 +36,9 @@ class HardwareOverlay:
         self.root.title("Hardware Monitor")
         self.root.geometry(f"{PANEL_WIDTH}x{PANEL_HEIGHT}+30+60")
         self.root.resizable(False, False)
-        self.root.overrideredirect(True)  # compact overlay without a title bar
+        self.root.overrideredirect(True)  
         self.root.attributes("-topmost", True)
-        self.root.attributes("-alpha", 0.82)  # transparent panel, readable text
+        self.root.attributes("-alpha", 0.82)  
         self.root.configure(bg=BACKGROUND)
 
         self.canvas = tk.Canvas(
@@ -79,7 +79,7 @@ class HardwareOverlay:
         self.root.bind("<Control-q>", lambda _event: self.root.destroy())
         self.root.bind("<Escape>", lambda _event: self.root.destroy())
 
-        # Prime psutil's percentage intervals before the first visible update.
+        
         psutil.cpu_percent(interval=None, percpu=True)
         self._update()
 
